@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop stock</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main id="login" hidden>
+  <form id="loginForm" class="panel narrow">
+    <h1>Shop stock</h1>
+    <label>Username<input id="lu" autocomplete="username" required></label>
+    <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+    <p id="lerr" class="err" role="alert"></p>
+    <button class="primary">Sign in</button>
+  </form>
+</main>
+<div id="app" hidden>
+  <header><strong>Shop stock</strong><nav id="tabs" aria-label="Sections"></nav>
+    <span id="who"></span><button id="logout" class="ghost">Sign out</button></header>
+  <p id="toast" role="status"></p>
+  <main>
+    <section id="v-sell" class="view">
+      <div class="split">
+        <div><input id="search" type="search" placeholder="Search products" aria-label="Search products"><ul id="pick" class="list"></ul></div>
+        <aside class="panel"><h2>Current sale</h2><ul id="cart" class="list"></ul><p class="total">Total <strong id="total">R0.00</strong></p>
+          <button id="charge" class="primary">Record sale</button></aside>
+      </div>
+    </section>
+    <section id="v-stock" class="view">
+      <div class="bar"><h2>Stock</h2><button id="addp" class="primary owner">Add product</button></div>
+      <p id="lowbanner" class="warn" hidden></p>
+      <div class="scroll"><table id="ptable"></table></div>
+    </section>
+    <section id="v-sales" class="view"><h2>Sales</h2><ul id="slist" class="list"></ul></section>
+    <section id="v-reports" class="view"><h2>Today</h2><div id="cards" class="cards"></div><h2>Best sellers, last 7 days</h2><ul id="top" class="list"></ul></section>
+    <section id="v-team" class="view">
+      <h2>Team</h2><ul id="ulist" class="list"></ul>
+      <form id="uform" class="panel narrow"><h3>Add a person</h3>
+        <label>Username<input id="nu" required minlength="3"></label>
+        <label>Password (8+ characters)<input id="np" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label>Role<select id="nr"><option value="staff">Staff: sells only</option><option value="owner">Owner: full access</option></select></label>
+        <button class="primary">Add person</button></form>
+    </section>
+  </main>
+</div>
+<dialog id="pdlg"><form id="pform" class="narrow">
+  <h2 id="ptitle">Product</h2>
+  <label>Name<input id="f-name" required maxlength="100"></label>
+  <label>Category<input id="f-cat" maxlength="40" placeholder="e.g. Drinks"></label>
+  <label>SKU or barcode (optional)<input id="f-sku"></label>
+  <div class="two"><label>Cost price (R)<input id="f-cost" type="number" step="0.01" min="0" required></label>
+  <label>Selling price (R)<input id="f-price" type="number" step="0.01" min="0" required></label></div>
+  <div class="two"><label>Low stock at<input id="f-re" type="number" min="0" value="5" required></label>
+  <label id="f-open-wrap">Opening stock<input id="f-open" type="number" min="0" value="0"></label></div>
+  <p id="perr" class="err" role="alert"></p>
+  <div class="bar"><button type="button" id="pcancel" class="ghost">Cancel</button><button class="primary">Save product</button></div>
+</form></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node (delete if not a JS project)
+node_modules/
+npm-debug.log*
+
+# Secrets & local data — never commit
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
